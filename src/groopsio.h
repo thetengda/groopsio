@@ -21,7 +21,7 @@
 
 #include <Python.h>
 #include "numpy/ndarraytypes.h"
-#include "numpy/npy_3kcompat.h"
+#include "numpy/arrayobject.h"
 
 #include "base/matrix.h"
 #include "inputOutput/file.h"
@@ -38,7 +38,6 @@
 #include "files/fileGnssAntennaDefinition.h"
 #include "files/fileGnssReceiverDefinition.h"
 #include "files/fileGnssSignalBias.h"
-#include "files/fileGnssStationInfo.h"
 #include "files/fileGriddedData.h"
 #include "files/fileGriddedDataTimeSeries.h"
 #include "files/fileInstrument.h"
@@ -113,7 +112,7 @@ Matrix fromPyObject(PyObject *pyObj, Matrix::Type t = Matrix::GENERAL,
     M = Matrix(rows, t, uplo);
   }
 
-  if(size[0]*size[1] != 0)
+  if(rows && columns)
     memcpy(M.field(), PyArray_DATA((PyArrayObject*)pyArr), M.size()*sizeof(Double));
 
   Py_DecRef(pyArr);
@@ -929,7 +928,7 @@ static PyObject* loadparameternames(PyObject* /*self*/, PyObject* args)
     for(UInt k = 0; k < parameterNames.size(); k++)
     {
       PyObject *str;
-      str = PyString_FromStringAndSize(parameterNames.at(k).str().c_str(), parameterNames.at(k).str().size());
+      str = PyUnicode_FromStringAndSize(parameterNames.at(k).str().c_str(), parameterNames.at(k).str().size());
       PyTuple_SetItem(parameterNameTuple, k, str);
     }
 
