@@ -7,6 +7,7 @@ base/gnssType.cpp
 base/matrix.cpp
 base/parameterName.cpp
 base/planets.cpp
+base/polynomial.cpp
 base/rotary3d.cpp
 base/sphericalHarmonics.cpp
 base/string.cpp

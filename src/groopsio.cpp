@@ -15,6 +15,7 @@
  */
 
 #include "groopsio.h"
+#include "groopsModels.h"
 
 extern "C" {
 
@@ -48,6 +49,10 @@ extern "C" {
 
     {"loadpolygon", (PyCFunction)loadpolygon, METH_VARARGS, ""},
     {"savepolygon", (PyCFunction)savepolygon, METH_VARARGS, ""},
+
+    {"_open_satellite_model", openSatellite, METH_VARARGS, ""},
+    {"_satellite_state", satelliteState, METH_VARARGS, ""},
+    {"_earth_rotation", earthRotation, METH_VARARGS, ""},
 
     {NULL, NULL, 0, NULL}
   };

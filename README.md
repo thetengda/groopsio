@@ -45,3 +45,21 @@ License
 -------
 
 groopsio a free Open Source software released under the GPLv3 license.
+
+## Model evaluation (experimental fork API)
+
+Use `groopsio.models.SatelliteModel(orbit_file, clock_file)` to load one
+satellite's GROOPS ORBIT and MISCVALUE products once. Call
+`model.state(mjd_gps)` to obtain position (m), the derivative of the position
+interpolant (m/s), and the raw linearly interpolated clock (s). Position and
+velocity use the input orbit's frame. Float GPS MJD may round sub-microsecond
+epochs, which can cause millimetre-scale position differences at input nodes.
+
+`groopsio.models.earth_rotation(mjd_ut1, ...)` accepts already computed EOP
+and returns the CRF-to-TRF position rotation. It does not load EOP files or
+convert UTC/GPS to UT1. The model API does not yet expose attitude, link
+geometry, or product-availability rules for forward replay.
+
+After building the native extension with GROOPS commit 9323549, run
+`python -m unittest discover -s tests` with the rebuilt extension importable.
+These tests use synthetic files and do not require GNSS datasets.
